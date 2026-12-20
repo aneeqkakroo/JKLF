@@ -3,6 +3,9 @@
   "rewrites": [
     { "source": "/news", "destination": "/api/news-page" },
     { "source": "/news/:slug", "destination": "/api/news-page?slug=:slug" },
+    { "source": "/leadership/yousaf-chaudhry", "destination": "/api/memorial-page" },
+    { "source": "/leadership/yousaf-chaudhry/writings", "destination": "/api/memorial-page?page=writings" },
+    { "source": "/leadership/yousaf-chaudhry/writings/:slug", "destination": "/api/memorial-page?page=writings&slug=:slug" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
