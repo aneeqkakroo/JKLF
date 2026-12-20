@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import VerifyMembership from "./pages/VerifyMembership";
 import {
   BrowserRouter,
@@ -19,6 +20,10 @@ import Contact from "./pages/Contact";
 import PositionDetail from "./pages/PositionDetails";
 import LeadershipDetail from "./pages/LeadershipDetail";
 import NewsDetail from "./pages/NewsDetail";
+// Loaded only when opened: they carry the full Urdu texts and the Nastaliq font.
+const YousafChaudhry = lazy(() => import("./pages/YousafChaudhry"));
+const YousafChaudhryWritings = lazy(() => import("./pages/YousafChaudhryWritings"));
+const YousafChaudhryWriting = lazy(() => import("./pages/YousafChaudhryWriting"));
 
 export default function App() {
   return (
@@ -50,6 +55,21 @@ export default function App() {
           <Route
             path="/leadership"
             element={<Leadership />}
+          />
+
+          <Route
+            path="/leadership/yousaf-chaudhry"
+            element={<YousafChaudhry />}
+          />
+
+          <Route
+            path="/leadership/yousaf-chaudhry/writings"
+            element={<YousafChaudhryWritings />}
+          />
+
+          <Route
+            path="/leadership/yousaf-chaudhry/writings/:slug"
+            element={<YousafChaudhryWriting />}
           />
 
           <Route

@@ -8,6 +8,7 @@ import { writeFileSync } from "node:fs";
 import { positionTopics } from "../src/data/positions.js";
 import { allLeadershipProfiles } from "../src/data/leadership.js";
 import { fetchPublicNews } from "../src/lib/publicNews.js";
+import { BASE_PATH, publicWritings } from "../src/data/yousafChaudhry.js";
 
 const SITE_URL = "https://www.jklf.org";
 
@@ -40,6 +41,14 @@ const detailPages = [
     path: `/leadership/${item.id}`,
     priority: "0.6",
     changefreq: "monthly",
+  })),
+  { path: BASE_PATH, priority: "0.7", changefreq: "monthly" },
+  { path: `${BASE_PATH}/writings`, priority: "0.6", changefreq: "monthly" },
+  // Articles held for editorial check are left out until approved.
+  ...publicWritings.map((item) => ({
+    path: `${BASE_PATH}/writings/${item.slug}`,
+    priority: "0.6",
+    changefreq: "yearly",
   })),
   ...news.map((item) => ({
     path: `/news/${item.slug}`,
